@@ -7,7 +7,7 @@
 {{- $tipo := index .Params "tipo-empresa" -}}
 {{- range $cats }}{{ if eq .slug $tipo }}{{ $cat = .nombre }}{{ end }}{{ end -}}
 {{- $puntajes := slice
-    (dict "campo" "global" "etiqueta" "Global")
+    (dict "campo" "global" "etiqueta" "Puntaje global" "destacado" true)
     (dict "campo" "compensacion" "etiqueta" "Compensación")
     (dict "campo" "desarrollo" "etiqueta" "Desarrollo profesional")
     (dict "campo" "cultura" "etiqueta" "Cultura")
@@ -125,7 +125,7 @@
       {{- range $puntajes }}
       {{- $et := .etiqueta }}
       {{- $v := index $.Params .campo }}
-      {{- if $v }}{{ partial "bp2c/ui/score-bar.html" (dict "etiqueta" $et "valor" $v) }}{{ end }}
+      {{- if $v }}{{ partial "bp2c/ui/score-bar.html" (dict "etiqueta" $et "valor" $v "destacado" .destacado) }}{{ end }}
       {{- end }}
     </div>
   </div>
