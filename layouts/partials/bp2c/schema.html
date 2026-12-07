@@ -21,7 +21,6 @@
       "name" "Diagnóstico y acreditación Best Place to Create"
       "serviceType" "Diagnóstico del entorno de trabajo y acreditación de organizaciones tech"
       "provider" (dict "@id" (printf "%s#organizacion" site.BaseURL))
-      "areaServed" (dict "@type" "Place" "name" "Latinoamérica")
       "description" "Tus personas de tecnología evalúan su entorno de trabajo de forma anónima en seis categorías. Si la organización cumple el criterio en Fundamentos, puede acreditarse."
     )
   ) | jsonify (dict "indent" "  ") | safeJS

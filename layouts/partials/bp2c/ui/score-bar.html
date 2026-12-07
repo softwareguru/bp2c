@@ -1,7 +1,7 @@
 {{- /* Barra de puntaje con role="meter" y el valor también en texto.
        Un solo partial en lugar del bloque repetido seis veces por página. */ -}}
 {{- $v := .valor | default 0 -}}
-<div class="bp-score">
+<div class="bp-score{{ if .destacado }} bp-score--destacado{{ end }}">
   <div class="bp-score__head">
     <span class="bp-score__label">{{ .etiqueta }}</span>
     <span class="bp-score__value">{{ $v }}%</span>

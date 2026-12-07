@@ -52,10 +52,10 @@ redes:
 # Etiquetas que se repiten
 etiquetas:
   distincion_2027: "Acreditada · Best Place to Create 2027"
-  distincion_2026: "Acreditada como Best Place to Code 2026"
+  distincion_2026: "Acreditada como Best Place to Create 2026"
   # Versión corta, para la insignia de las tarjetas del directorio.
   sello_2026: "Best Place to Code 2026"
-  puntajes_historicos: "Evaluación 2026 · metodología Best Place to Code"
+  puntajes_historicos: "Evaluación 2026 · metodología Best Place to Create"
 
 # Fuente de datos de SG Tech Pulse. El valor de n cambia por corte.
 tech_pulse:

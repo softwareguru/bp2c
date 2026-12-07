@@ -79,7 +79,7 @@ blocks:
     fondo: "bp-section--paper"
     h2: "Quién está detrás"
     parrafos:
-      - "Software Guru define la metodología y el criterio, opera el proceso y cuida el anonimato de quienes responden. Lleva más de veinte años trabajando con la comunidad técnica de la región."
+      - "Software Guru define la metodología y el criterio, opera el proceso y cuida el anonimato de quienes responden. Lleva más de veinte años trabajando con la comunidad técnica."
       - "La Radiografía del Empleador —el reporte que reciben las organizaciones acreditadas— lleva el sello de The Data Pub."
     enlace:
       texto: "Conoce Software Guru"

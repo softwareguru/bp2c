@@ -12,7 +12,7 @@ aliases:
 <ol>
 	<li>Positioning among the technology community as one of the best companies to work for.</li>
 	<li>Visibility among professionals who develop software, which translates into attracting technical talent.</li>
-	<li>Recognition as an organization that offers the best working and career conditions for software professionals in the LATAM region.</li>
+	<li>Recognition as an organization that offers the best working and career conditions for software professionals worldwide.</li>
 </ol>
 
 <h3>Once your organization is accredited as Best Place to Code, you can acquire a membership that gives you the following benefits:</h3>
