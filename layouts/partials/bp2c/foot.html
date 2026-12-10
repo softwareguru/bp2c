@@ -1,4 +1,4 @@
-{{- $g := site.Data.bp2c.global -}}
+{{- $g := (partial "bp2c/datos.html" .).global -}}
 </main>
 
 {{- /* La fachada de vídeo solo se carga en las páginas que tienen vídeo. */ -}}
@@ -30,6 +30,7 @@
 {{ partial "bp2c/blocks/cta.html" (dict "page" . "cta" (.Params.cta | default $default)) }}
 {{- end }}
 
-{{ partial "bp2c/pie.html" . }}
+{{- /* En inglés, el pie vive en bp2c/en/pie.html. */}}
+{{ partial (cond (eq site.Language.Lang "en") "bp2c/en/pie.html" "bp2c/pie.html") . }}
 </body>
 </html>

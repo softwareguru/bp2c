@@ -1,0 +1,55 @@
+# Textos de interfaz que comparten las dos versiones del sitio.
+# Se usan con {{ T "clave" }} en los partials compartidos (cabecera de
+# página, formulario, vídeo, schema). La copia editorial de cada página NO
+# vive aquí: vive en su partial o en data/bp2c/ (y data/bp2c/en/ en inglés).
+# Si cambias un texto aquí, cambia su par en i18n/en.yaml.
+
+# head.html
+bp_saltar: "Saltar al contenido"
+bp_migas: "Migas de pan"
+bp_inicio: "Inicio"
+
+# blocks/form.html
+form_interes: "Me interesa *"
+form_op_evaluar: "Evaluar a mi organización"
+form_op_recomendar: "Recomendar una organización"
+form_op_prensa: "Prensa o alianzas"
+form_quien: "Quién eres"
+form_nombre: "Nombre *"
+form_correo: "Correo de trabajo *"
+form_tu_org: "Tu organización"
+form_org: "Organización *"
+form_puesto: "Tu puesto"
+form_tamano: "Tamaño de tu equipo de tecnología"
+form_tamano_elige: "Selecciona una opción"
+form_tamano_1: "Menos de 10"
+form_tamano_2: "Entre 10 y 100"
+form_tamano_3: "Entre 101 y 200"
+form_tamano_4: "Más de 200"
+form_comentarios: "¿Hay algo que debamos saber antes de llamarte?"
+form_enviar: "Enviar"
+form_enviando: "Enviando..."
+form_error: "No se pudo enviar. Vuelve a intentarlo o escríbenos a"
+form_nota: "Te escribimos al correo que dejes. Consulta el"
+form_aviso: "aviso de privacidad"
+form_gracias_titulo: "¡Gracias!"
+form_gracias_texto: "Recibimos tus datos y te escribiremos pronto."
+form_cerrar: "Cerrar"
+form_listo: "Listo"
+form_modal_titulo: "¡Gracias"
+form_modal_texto_1: "Recibimos tus datos. Nuestro equipo te escribirá"
+form_modal_texto_2: "muy pronto."
+form_entendido: "Entendido"
+form_ver_acreditadas: "Mira quién ya se acreditó →"
+form_correo_prefijo: " a "
+
+# ui/video.html
+video_esta_org: "esta organización"
+video_testimonio_de: "Testimonio de"
+video_reproducir: "Reproducir el testimonio de"
+
+# schema.html
+schema_servicio: "Diagnóstico y acreditación Best Place to Create"
+schema_tipo: "Diagnóstico del entorno de trabajo y acreditación de organizaciones tech"
+schema_descripcion: "Tus personas de tecnología evalúan su entorno de trabajo de forma anónima en seis categorías. Si la organización cumple el criterio en Fundamentos, puede acreditarse."
+schema_directorio: "Organizaciones cuyas personas de tecnología calificaron su entorno de trabajo en anónimo y alcanzaron el criterio de acreditación."

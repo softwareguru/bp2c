@@ -1,0 +1,14 @@
+# Las cinco palancas en inglés. Espejo de data/bp2c/palancas.yaml.
+# Las descripciones siguen sin publicarse (D15, pendientes de Xuxo).
+publicar_descripcion: false
+palancas:
+  - nombre: "AI Enablement"
+    descripcion: "Tools, permissions and training to use AI at work."
+  - nombre: "Techno-Anxiety Management"
+    descripcion: "How the organization supports people through the uncertainty that tech change brings."
+  - nombre: "Algorithmic Fairness"
+    descripcion: "Fair treatment when decisions rely on automated systems."
+  - nombre: "Employee Agency"
+    descripcion: "Autonomy and a voice in decisions about one's own work."
+  - nombre: "Confidence in the Future"
+    descripcion: "Expectation of growing within the organization."

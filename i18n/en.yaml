@@ -1,0 +1,51 @@
+# Interface strings for the English site. Same keys as i18n/es.yaml.
+
+# head.html
+bp_saltar: "Skip to content"
+bp_migas: "Breadcrumbs"
+bp_inicio: "Home"
+
+# blocks/form.html
+form_interes: "I'm interested in *"
+form_op_evaluar: "Assessing my organization"
+form_op_recomendar: "Recommending an organization"
+form_op_prensa: "Press or partnerships"
+form_quien: "About you"
+form_nombre: "Name *"
+form_correo: "Work email *"
+form_tu_org: "Your organization"
+form_org: "Organization *"
+form_puesto: "Your role"
+form_tamano: "Size of your tech team"
+form_tamano_elige: "Choose an option"
+form_tamano_1: "Fewer than 10"
+form_tamano_2: "10 to 100"
+form_tamano_3: "101 to 200"
+form_tamano_4: "More than 200"
+form_comentarios: "Anything we should know before we reach out?"
+form_enviar: "Send"
+form_enviando: "Sending..."
+form_error: "We couldn't send it. Try again or write to us at"
+form_nota: "We'll reply to the email you leave us. Read our"
+form_aviso: "privacy notice (in Spanish)"
+form_gracias_titulo: "Thank you!"
+form_gracias_texto: "We got your details and will write to you soon."
+form_cerrar: "Close"
+form_listo: "Done"
+form_modal_titulo: "Thank you"
+form_modal_texto_1: "We got your details. Our team will write to you"
+form_modal_texto_2: "very soon."
+form_entendido: "Got it"
+form_ver_acreditadas: "See who's already accredited →"
+form_correo_prefijo: " at "
+
+# ui/video.html
+video_esta_org: "this organization"
+video_testimonio_de: "Testimonial from"
+video_reproducir: "Play the testimonial from"
+
+# schema.html
+schema_servicio: "Best Place to Create diagnosis and accreditation"
+schema_tipo: "Work environment diagnosis and accreditation for tech organizations"
+schema_descripcion: "Your tech people rate their work environment anonymously across six categories. If the organization meets the Fundamentals criteria, it can get accredited."
+schema_directorio: "Organizations whose tech people rated their work environment anonymously and met the accreditation criteria."

@@ -1,0 +1,17 @@
+{{- /* Marquesina de acreditadas de la portada en inglés. Espejo de
+       bp2c/home/acreditadas.html: mismo filtro (`sello: true`). */ -}}
+{{- $acreditadas := where (where site.RegularPages "Section" "companies") "Params.sello" true -}}
+<section id="accredited" style="background: #F4F0E9; padding: 96px 0 104px;">
+<div style="max-width: 1320px; margin: 0 auto; padding: 0 32px;">
+<h2 style="margin: 0; font-weight: 800; font-size: clamp(36px, 4.4vw, 64px); line-height: 1.04; letter-spacing: -0.03em;">They already create <span class="hand" style="font-weight: 400; letter-spacing: .01em;">the conditions</span></h2>
+<p style="margin: 14px 0 0; font-size: 17px; color: #4A5B68; max-width: 46em;">Accredited in the 2025-2026 cycle, when we were still called Best Place to Code.</p>
+</div>
+<div class="marquee" style="margin-top: 48px;">
+<div class="marquee__track marquee__track--slow" style="gap: 16px;">
+{{- range $vuelta := (seq 2) }}{{ range $e := $acreditadas }}
+<span{{ if eq $vuelta 2 }} aria-hidden="true"{{ end }} style="background: #FFFFFF; border-radius: 18px; padding: 18px 26px; display: flex; align-items: center;"><img src="{{ (index $e.Params.images 0) | absURL }}" alt="{{ if eq $vuelta 1 }}{{ $e.Title }}{{ end }}" loading="lazy" style="height: 44px; width: auto;"></span>
+{{- end }}{{ end }}
+</div>
+</div>
+<div style="max-width: 1320px; margin: 32px auto 0; padding: 0 32px;"><a href="/en/companies/" style="color: #012233; font-weight: 800; font-size: 17px; text-underline-offset: 4px;">Meet them and see their openings →</a></div>
+</section>

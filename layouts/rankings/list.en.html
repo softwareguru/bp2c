@@ -1,0 +1,34 @@
+{{- /* Rankings anteriores. Usa la cabecera y el pie compartidos, para que no
+       se sienta otro sitio al llegar desde la portada.
+       Versión en inglés (list.en.html), espejo de list.es.html. */ -}}
+{{ partial "bp2c/head.html" . }}
+
+<section class="bp-section bp-section--navy bp-dark">
+  <div class="bp-shell">
+    <p class="bp-kicker">Past rankings</p>
+    <h1 class="bp-display">Eight years of recognizing the best</h1>
+    <p class="bp-lead">Every edition left a public ranking of the organizations that met the criteria. They're all here, starting with the first one.</p>
+  </div>
+</section>
+
+<section class="bp-section bp-section--paper">
+  <div class="bp-shell">
+    <div class="bp-grid bp-grid--3">
+      {{- range sort .Pages "Title" "desc" }}
+      {{- $edicion := .Title }}
+      <a class="bp-card bp-card--edicion" href="{{ .RelPermalink }}">
+        {{- /* Dentro del `with` el contexto es la ruta de la imagen, así que el
+             título de la edición se guarda antes: si no, el alt decía
+             «Portada del ranking Rankings» en las ocho tarjetas. */ -}}
+        {{- with (index (.Params.images | default slice) 0) }}
+        <img src="{{ . | absURL }}" alt="Cover of the {{ $edicion }}" loading="lazy" width="520" height="390">
+        {{- end }}
+        <h2 class="bp-h3">{{ .Title }}</h2>
+        <span class="bp-textlink">See the ranking →</span>
+      </a>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+{{ partial "bp2c/foot.html" . }}

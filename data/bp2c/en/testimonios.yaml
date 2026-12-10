@@ -1,0 +1,41 @@
+# Testimonios en inglés. Espejo de data/bp2c/testimonios.yaml: los vídeos son
+# los mismos (en español), así que la nota lo dice.
+publicar: true
+
+kicker: "Testimonials"
+titulo: "Hear it from them"
+entrada: "Three organizations that went through the assessment, on what they found and what they did with it. Videos in Spanish."
+nota: "Recorded during the Best Place to Code cycle, the program now called Best Place to Create. In Spanish."
+
+testimonios:
+  - empresa: "Svitla Systems"
+    perfil: "/companies/svitla-systems/"
+    titulo: "Working to offer the best working conditions in tech"
+    youtube: "VX_tX_AsiNU"
+    poster: "images/testimonios/svitla.jpg"
+    cita: ""
+    nombre: ""
+    cargo: ""
+    duracion: ""
+
+  - empresa: "Spark Technologies"
+    perfil: "/companies/spark-technologies/"
+    titulo: "An organization that strives for coding excellence"
+    youtube: "Jdlq9Ce0VGI"
+    poster: "images/testimonios/spark.jpg"
+    cita: ""
+    nombre: ""
+    cargo: ""
+    duracion: ""
+
+  - empresa: "Onephase"
+    perfil: "/companies/onephase/"
+    titulo: "Building a place where devs want to be"
+    youtube: "L4kfzlnlHtQ"
+    poster: "images/testimonios/onephase.jpg"
+    cita: ""
+    nombre: ""
+    cargo: ""
+    duracion: ""
+
+apoyo: []

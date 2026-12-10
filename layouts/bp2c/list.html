@@ -3,6 +3,9 @@
        usa, si no sigue con el sistema de bloques. */ -}}
 {{ partial "bp2c/head.html" . }}
 {{- $pagina := printf "bp2c/paginas/%s.html" (path.Base .RelPermalink) -}}
+{{- /* En inglés, las maquetas viven en bp2c/en/paginas/ (p. ej. /en/faq/ usa
+       bp2c/en/paginas/faq.html), para no chocar con las de español. */ -}}
+{{- if eq .Language.Lang "en" }}{{ $pagina = printf "bp2c/en/paginas/%s.html" (path.Base .RelPermalink) }}{{ end -}}
 {{- if templates.Exists (printf "partials/%s" $pagina) }}
 {{ partial $pagina . }}
 {{- else }}

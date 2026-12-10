@@ -4,58 +4,73 @@
        entry.NNN de Google la hace la funcion, no el navegador. */ -}}
 <form id="contacto" class="form-contacto" action="/api/contacto" method="POST">
 
-  <label for="interes">Me interesa *</label>
+  {{- /* Los textos salen de i18n/ (es.yaml, en.yaml). Los `value` se quedan en
+         español en los dos idiomas a propósito: es lo que llega a Pipedrive y
+         al Google Form, y el script de abajo los usa para preseleccionar. */}}
+  <label for="interes">{{ T "form_interes" }}</label>
   <select id="interes" name="interes" required>
-    <option value="Evaluar a mi organización">Evaluar a mi organización</option>
-    <option value="Recomendar una organización">Recomendar una organización</option>
-    <option value="Prensa o alianzas">Prensa o alianzas</option>
+    <option value="Evaluar a mi organización">{{ T "form_op_evaluar" }}</option>
+    <option value="Recomendar una organización">{{ T "form_op_recomendar" }}</option>
+    <option value="Prensa o alianzas">{{ T "form_op_prensa" }}</option>
   </select>
 
   <fieldset>
-    <legend>Quién eres</legend>
-    <label for="nombre">Nombre *</label>
+    <legend>{{ T "form_quien" }}</legend>
+    <label for="nombre">{{ T "form_nombre" }}</label>
     <input id="nombre" name="nombre" required>
 
-    <label for="correo">Correo de trabajo *</label>
+    <label for="correo">{{ T "form_correo" }}</label>
     <input id="correo" name="correo" type="email" required>
   </fieldset>
 
   <fieldset>
-    <legend>Tu organización</legend>
-    <label for="org">Organización *</label>
+    <legend>{{ T "form_tu_org" }}</legend>
+    <label for="org">{{ T "form_org" }}</label>
     <input id="org" name="organizacion" required>
 
-    <label for="puesto">Tu puesto</label>
+    <label for="puesto">{{ T "form_puesto" }}</label>
     <input id="puesto" name="puesto">
 
-    <label for="tamano">Tamaño de tu equipo de tecnología</label>
+    <label for="tamano">{{ T "form_tamano" }}</label>
     <select id="tamano" name="tamano">
-      <option value="">Selecciona una opción</option>
+      <option value="">{{ T "form_tamano_elige" }}</option>
+      {{- if eq site.Language.Lang "en" }}
+      <option value="Menos de 10">{{ T "form_tamano_1" }}</option>
+      <option value="Entre 10 y 100">{{ T "form_tamano_2" }}</option>
+      <option value="Entre 101 y 200">{{ T "form_tamano_3" }}</option>
+      <option value="Más de 200">{{ T "form_tamano_4" }}</option>
+      {{- else }}
       <option>Menos de 10</option>
       <option>Entre 10 y 100</option>
       <option>Entre 101 y 200</option>
       <option>Más de 200</option>
+      {{- end }}
     </select>
   </fieldset>
 
-  <label for="comentarios">¿Hay algo que debamos saber antes de llamarte?</label>
+  <label for="comentarios">{{ T "form_comentarios" }}</label>
   <textarea id="comentarios" name="comentarios" rows="4"></textarea>
 
   <!-- Honeypot antispam -->
   <input type="text" name="website" tabindex="-1" autocomplete="off"
          style="position:absolute;left:-9999px" aria-hidden="true">
 
-  <button type="submit">Enviar</button>
-  <p id="error-envio" class="error-envio" hidden role="alert">No se pudo enviar.
-    Vuelve a intentarlo o escríbenos a
+  {{- /* En inglés, el lead llega a Pipedrive con una línea que dice que
+         escribió desde el sitio en inglés (ver netlify/functions/contacto.mjs). */}}
+  {{- if eq site.Language.Lang "en" }}
+  <input type="hidden" name="idioma" value="en">
+  {{- end }}
+
+  <button type="submit">{{ T "form_enviar" }}</button>
+  <p id="error-envio" class="error-envio" hidden role="alert">{{ T "form_error" }}
     <a href="mailto:hola@bestplacetocreate.com">hola@bestplacetocreate.com</a>.</p>
-  <p class="nota">Te escribimos al correo que dejes. Consulta el
-    <a href="/privacidad/">aviso de privacidad</a>.</p>
+  <p class="nota">{{ T "form_nota" }}
+    <a href="/privacidad/">{{ T "form_aviso" }}</a>.</p>
 </form>
 
 <div id="gracias" class="gracias" hidden>
-  <h3>¡Gracias!</h3>
-  <p>Recibimos tus datos y te escribiremos pronto.</p>
+  <h3>{{ T "form_gracias_titulo" }}</h3>
+  <p>{{ T "form_gracias_texto" }}</p>
 </div>
 
 {{- /* Modal de gracias. <dialog> con showModal() ya atrapa el foco, cierra
@@ -64,14 +79,14 @@
        nadie lo vuelva a enviar por error. */ -}}
 <dialog id="modal-gracias" class="modal-gracias" aria-labelledby="modal-gracias-titulo">
   <form method="dialog" class="modal-gracias__cerrar-x">
-    <button type="submit" aria-label="Cerrar">&times;</button>
+    <button type="submit" aria-label="{{ T "form_cerrar" }}">&times;</button>
   </form>
-  <p class="bp-kicker modal-gracias__kicker">Listo</p>
-  <h2 id="modal-gracias-titulo" class="modal-gracias__titulo">¡Gracias<span data-nombre></span>!</h2>
-  <p class="modal-gracias__texto">Recibimos tus datos. Nuestro equipo te escribirá<span data-correo></span> muy pronto.</p>
+  <p class="bp-kicker modal-gracias__kicker">{{ T "form_listo" }}</p>
+  <h2 id="modal-gracias-titulo" class="modal-gracias__titulo">{{ T "form_modal_titulo" }}<span data-nombre></span>!</h2>
+  <p class="modal-gracias__texto">{{ T "form_modal_texto_1" }}<span data-correo></span> {{ T "form_modal_texto_2" }}</p>
   <form method="dialog" class="modal-gracias__acciones">
-    <button type="submit" class="bp-btn bp-btn--primary" autofocus>Entendido</button>
-    <a class="bp-textlink" href="/companies/">Mira quién ya se acreditó →</a>
+    <button type="submit" class="bp-btn bp-btn--primary" autofocus>{{ T "form_entendido" }}</button>
+    <a class="bp-textlink" href="{{ "companies/" | relLangURL }}">{{ T "form_ver_acreditadas" }}</a>
   </form>
 </dialog>
 
@@ -95,7 +110,7 @@
   function mostrarGracias(datos) {
     var nombre = (datos.nombre || '').trim().split(/\s+/)[0];
     modal.querySelector('[data-nombre]').textContent = nombre ? ', ' + nombre : '';
-    modal.querySelector('[data-correo]').textContent = datos.correo ? ' a ' + datos.correo : '';
+    modal.querySelector('[data-correo]').textContent = datos.correo ? {{ T "form_correo_prefijo" }} + datos.correo : '';
     if (typeof modal.showModal === 'function') {
       modal.showModal();
     } else {
@@ -118,7 +133,7 @@
 
     error.hidden = true;
     boton.disabled = true;
-    boton.textContent = 'Enviando...';
+    boton.textContent = {{ T "form_enviando" }};
 
     var datos = Object.fromEntries(new FormData(form));
     datos.origen = location.pathname + location.search;
@@ -157,7 +172,7 @@
         // antes el envio se daba por bueno pasara lo que pasara.
         error.hidden = false;
         boton.disabled = false;
-        boton.textContent = 'Enviar';
+        boton.textContent = {{ T "form_enviar" }};
       });
   });
 })();

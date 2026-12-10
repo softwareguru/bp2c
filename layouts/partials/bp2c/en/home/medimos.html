@@ -1,0 +1,27 @@
+{{- /* «Qué medimos» de la portada en inglés. Espejo de bp2c/home/medimos.html.
+       Las palancas salen de data/bp2c/en/palancas.yaml. */ -}}
+{{- $pal := site.Data.bp2c.en.palancas -}}
+<section class="pat-iconos" style="background-color: #012233; color: #F4F0E9; padding: 112px 32px; position: relative;">
+<div style="max-width: 1320px; margin: 0 auto;">
+<p class="mono" style="margin: 0 0 14px; font-size: 13px; letter-spacing: .1em; color: #C0D6EB;">WHAT WE MEASURE</p>
+<h2 style="margin: 0; font-weight: 800; font-size: clamp(38px, 4.8vw, 72px); line-height: 1.05; letter-spacing: -0.03em; max-width: 14em;">Your team rates<br><span style="color: #B1D635;">the environment you give them.</span></h2>
+<p style="margin: 28px 0 0; font-size: 20px; line-height: 1.55; max-width: 34em; color: #C0D6EB;">The assessment doesn't score how creative your people are or how much AI they use. It measures the conditions your organization creates for them.</p>
+<div style="margin-top: 56px; display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch;">
+<div style="flex: 1 1 300px; background: #B1D635; color: #012233; border-radius: 22px; padding: 26px;">
+<p class="mono" style="margin: 0; font-size: 12px; letter-spacing: .1em; font-weight: 700;">DECIDES THE SEAL</p>
+<p style="margin: 10px 0 8px; font-weight: 800; font-size: 34px; letter-spacing: -0.02em;">Fundamentals</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.5;">14 questions on the basics of a good place to work. They're the only ones that count toward accreditation.</p>
+</div>
+<div style="flex: 2 1 520px; border: 1.5px solid rgba(244,240,233,.25); border-radius: 22px; padding: 26px;">
+<p class="mono" style="margin: 0; font-size: 12px; letter-spacing: .1em; font-weight: 700; color: #C0D6EB;">FIVE LEVERS · WHERE TO MOVE FIRST</p>
+<div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px;">
+{{- range $p := $pal.palancas }}
+<span style="padding: 10px 16px; border-radius: 999px; background: rgba(192,214,235,.12); color: #F4F0E9; border: 1.5px solid #C0D6EB; font-weight: 700; font-size: 16px;">{{ $p.nombre }}</span>
+{{- end }}
+</div>
+<p style="margin: 18px 0 0; font-size: 15px; color: #C0D6EB;">They don't decide accreditation. They tell you which condition to move first.</p>
+</div>
+</div>
+<a href="/en/for-organizations/#what-we-measure" style="display: inline-block; margin-top: 28px; color: #B1D635; font-weight: 700; font-size: 17px; text-underline-offset: 4px;">What we measure, in detail →</a>
+</div>
+</section>

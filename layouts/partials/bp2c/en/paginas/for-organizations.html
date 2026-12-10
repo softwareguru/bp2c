@@ -1,0 +1,336 @@
+{{- /* For organizations · diseño 2027 en inglés. Espejo de
+       bp2c/paginas/para-organizaciones.html: mismas secciones y mismo
+       marcado, copia en inglés y datos de data/bp2c/en/.
+
+       Diferencias a propósito con la versión en español (regla de
+       comunicación del 19-nov-2026, no decir que pagar no es acreditar):
+       · «No es: un sello que se consigue pagando» → «A jury's opinion or a
+         self-assessment».
+       · La frase bajo los cinco pasos dice que deciden las respuestas del
+         equipo, no que pagar no compra el sello.
+       Las anclas van en inglés (#what-we-measure, #how-it-works,
+       #what-you-get, #dates, #categories). */ -}}
+{{- $g := site.Data.bp2c.en.global -}}
+{{- $f := site.Data.bp2c.en.fechas -}}
+{{- $cats := site.Data.bp2c.en.categorias -}}
+{{- $pal := site.Data.bp2c.en.palancas -}}
+{{- $h := .Params.hero -}}
+
+<!-- HERO -->
+<section style="background: #012233; overflow: hidden;">
+<div style="max-width: 1320px; margin: 0 auto; padding: 40px 32px 96px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center;">
+<div style="flex: 999 1 540px; min-width: 0;">
+<p class="kicker" style="color: #C0D6EB; text-transform: uppercase;">{{ $h.kicker }}</p>
+<h1 style="margin: 18px 0 0; color: #F4F0E9; font-weight: 800; font-size: clamp(48px, 7vw, 104px); line-height: 1.02; letter-spacing: -0.04em;">Hear your team <span class="hand" style="display: inline-block; color: #B1D635; white-space: nowrap; font-size: .9em; letter-spacing: .01em; transform: rotate(-2deg);">unfiltered.</span></h1>
+<p style="margin: 28px 0 0; max-width: 32em; color: #F4F0E9; opacity: .92; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.5;">The assessment is anonymous and measures six categories. Meet the criteria and you're accredited; if not, you know exactly where to act.</p>
+<div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center;">
+<a href="{{ $g.cta_principal.url }}" class="btn" style="background: #B1D635; color: #012233; text-decoration: none; font-weight: 800; font-size: 18px; padding: 18px 28px; border-radius: 999px;">{{ $g.cta_principal.texto }}</a>
+<a href="#dates" style="color: #F4F0E9; text-decoration: none; font-weight: 700; font-size: 18px; padding: 16px 24px; border-radius: 999px; border: 2px solid rgba(244,240,233,.4);">See 2027 dates</a>
+</div>
+</div>
+<div class="deco" style="flex: 1 1 440px; min-width: 0; max-width: 580px; margin: 0 auto; position: relative; padding: 24px 12px 0 0;">
+<div class="blob" style="position: absolute; left: 10%; top: 0; width: 92%; height: 96%; background: #C0D6EB;"></div>
+<div style="position: relative; border-radius: 28px; overflow: hidden; border: 3px solid #F4F0E9; transform: rotate(-2deg);">
+<img src="/images/bp2c27/{{ $h.foto }}" alt="{{ $h.foto_alt }}" width="1400" height="788" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover;">
+</div>
+<p class="hand" style="position: absolute; right: -6px; top: -6px; width: 128px; height: 128px; margin: 0; border-radius: 50%; background: #B1D635; color: #012233; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 21px; line-height: 1.05; transform: rotate(-9deg);">no<br>names</p>
+<img class="float" src="/images/home/garabato-hero-a.png" alt="" aria-hidden="true" width="78" height="78" style="--r: -12deg; position: absolute; left: -22px; bottom: -30px; width: 78px;">
+</div>
+</div>
+</section>
+
+<!-- ANCLAS -->
+<nav class="anclas" aria-label="On this page">
+<div class="anclas__in">
+<a href="#what-we-measure">What we measure</a>
+<a href="#how-it-works">How it works</a>
+<a href="#what-you-get">What you get</a>
+<a href="#dates">Dates</a>
+<a href="#categories">Who you compete with</a>
+<a href="{{ $g.cta_principal.url }}" class="anclas__cta">{{ $g.cta_principal.texto }}</a>
+</div>
+</nav>
+
+<!-- WHAT IT IS (AND ISN'T) -->
+<section style="background: #F4F0E9; color: #012233; padding: 96px 32px 104px;">
+<div style="max-width: 1320px; margin: 0 auto;">
+<h2 class="h2" style="margin-top: 0;">What it is <span class="hand sticker" style="font-weight: 400;">and isn't</span></h2>
+<div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+<div style="background: #FFFFFF; border: 2px solid #012233; border-radius: 26px; padding: 32px;">
+<p class="kicker" style="color: #4A5B68;">IT IS</p>
+<ul class="lista-marca">
+{{- range slice "A diagnosis of your environment, told by the people who live it" "An accreditation with public criteria" "A tool to decide where to act first" }}
+<li><span aria-hidden="true" class="marca marca--si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#012233" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>{{ . }}</li>
+{{- end }}
+</ul>
+</div>
+<div style="background: #012233; color: #F4F0E9; border-radius: 26px; padding: 32px;">
+<p class="kicker" style="color: #C0D6EB;">IT ISN'T</p>
+<ul class="lista-marca">
+{{- range slice "A measure of how creative your people are" "An AI-usage certification" "A jury's opinion or a self-assessment" }}
+<li><span aria-hidden="true" class="marca marca--no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#012233" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></span>{{ . }}</li>
+{{- end }}
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- WHAT WE MEASURE -->
+<section id="what-we-measure" class="pat-iconos" style="background-color: #012233; color: #F4F0E9; padding: 112px 32px; scroll-margin-top: 72px;">
+<div style="max-width: 1320px; margin: 0 auto;">
+<p class="kicker" style="color: #C0D6EB;">WHAT WE MEASURE</p>
+<div style="margin-top: 22px; background: #B1D635; color: #012233; border-radius: 30px; padding: clamp(28px, 4vw, 52px); display: flex; flex-wrap: wrap; gap: 40px; align-items: center;">
+<div style="flex: 999 1 420px; min-width: 0;">
+<p class="kicker">THIS ONE DECIDES THE SEAL</p>
+<h2 class="h2" style="font-size: clamp(40px, 5.6vw, 84px);">Fundamentals</h2>
+<p style="margin: 18px 0 0; font-size: 20px; line-height: 1.55; max-width: 30em; font-weight: 600;">14 questions on the basics of a good place to work, such as leadership, growth and team climate. Accreditation takes two things: a strong average and no question with a low score.</p>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 14px;">
+<div style="background: #012233; color: #F4F0E9; border-radius: 22px; padding: 22px 24px; transform: rotate(-1.5deg);">
+<div style="display: flex; gap: 18px; align-items: center;"><p class="hand" style="margin: 0; font-size: 60px; line-height: 1; color: #B1D635; white-space: nowrap;">85%</p><p style="margin: 0; font-size: 17px; line-height: 1.4; font-weight: 600;">average across the 14 questions</p></div>
+<div style="margin-top: 14px; height: 12px; border-radius: 999px; background: rgba(244,240,233,.16);"><div class="bar" style="width: 85%; background: #B1D635;"></div></div>
+</div>
+<div style="background: #012233; color: #F4F0E9; border-radius: 22px; padding: 22px 24px; transform: rotate(1deg);">
+<div style="display: flex; gap: 18px; align-items: center;"><p class="hand" style="margin: 0; font-size: 60px; line-height: 1; color: #B1D635; white-space: nowrap;">75%</p><p style="margin: 0; font-size: 17px; line-height: 1.4; font-weight: 600;">minimum on every single question</p></div>
+<div style="margin-top: 14px; height: 12px; border-radius: 999px; background: rgba(244,240,233,.16);"><div class="bar" style="width: 75%; background: #B1D635; animation-delay: .8s;"></div></div>
+</div>
+</div>
+</div>
+<div style="margin-top: 72px; display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: end; justify-content: space-between;">
+<h3 style="margin: 0; font-weight: 800; font-size: clamp(30px, 3.4vw, 48px); line-height: 1.08; letter-spacing: -0.025em; max-width: 15em;">Five levers to find <span style="color: #B1D635;">your next opportunity</span></h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; max-width: 26em; color: #C0D6EB;">They don't decide the seal. They show you what's holding your team back and where to act first so it gets more value out of technology.</p>
+</div>
+<div style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px;">
+{{- range $i, $p := $pal.palancas }}
+<div class="tilt{{ if eq (mod $i 2) 1 }} tilt--r{{ end }}" style="border: 1.5px solid rgba(192,214,235,.55); background: rgba(1,34,51,.86); border-radius: 22px; padding: 24px;"><p class="mono" style="margin: 0; font-size: 14px; color: #B1D635;">{{ printf "%02d" (add $i 1) }}</p><p style="margin: 34px 0 0; font-weight: 800; font-size: 22px; line-height: 1.2;">{{ $p.nombre }}</p>
+{{- if $pal.publicar_descripcion }}<p style="margin: 10px 0 0; font-size: 16px; line-height: 1.45; color: #C0D6EB;">{{ $p.descripcion }}</p>{{ end }}</div>
+{{- end }}
+</div>
+</div>
+</section>
+
+<!-- ANONYMITY -->
+<section style="background: #C0D6EB; color: #012233; padding: 112px 32px;">
+<div style="max-width: 1320px; margin: 0 auto;">
+<p class="kicker" style="color: #012233;">ANONYMITY</p>
+<h2 class="h2" style="max-width: 15em;">Your team says what it thinks, <span class="hl">not what's convenient.</span></h2>
+<div style="margin-top: 52px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+<div class="tilt" style="background: #F4F0E9; border-radius: 24px; padding: 30px;">
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#012233" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M10 38V26M20 38V14M30 38V22M40 38V10"></path></svg>
+<h3 style="margin: 20px 0 10px; font-weight: 800; font-size: 25px; line-height: 1.2;">You see scores, not answers</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.5;">No one in your organization knows who said what.</p>
+</div>
+<div class="tilt tilt--r" style="background: #F4F0E9; border-radius: 24px; padding: 30px;">
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#012233" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="17" r="6"></circle><circle cx="33" cy="17" r="6"></circle><path d="M5 38c1.5-7 6-10 11-10s9.5 3 11 10M22 38c1.5-7 6-10 11-10s9.5 3 11 10"></path></svg>
+<h3 style="margin: 20px 0 10px; font-weight: 800; font-size: 25px; line-height: 1.2;">Small teams, protected</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.5;">With fewer than 10 responses, results are shown in ranges, so no one can be identified by elimination.</p>
+</div>
+<div class="tilt" style="background: #012233; color: #F4F0E9; border-radius: 24px; padding: 30px;">
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#B1D635" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M8 18h32M8 30h32"></path></svg>
+<h3 style="margin: 20px 0 10px; font-weight: 800; font-size: 25px; line-height: 1.2;">The same criteria for everyone</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.5;">85% and 75% apply the same way to an eight-person startup and to a two-thousand-person corporate.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works" style="background: #F4F0E9; color: #012233; padding: 112px 32px; scroll-margin-top: 72px;">
+<div style="max-width: 1320px; margin: 0 auto;">
+<p class="kicker" style="color: #4A5B68;">HOW IT WORKS</p>
+<h2 class="h2">Five steps, <span class="hand sticker" style="font-weight: 400;">two payments,</span> zero surprises</h2>
+<ol class="pasos">
+{{- $pasos := slice
+  (dict "t" "You sign up for the assessment" "d" "You agree on the proposal and pay. Sign-ups have been open since October 2026." "pago" "PAYMENT 1")
+  (dict "t" "You invite your team" "d" "With the Rollout Kit, your tech people respond anonymously over two weeks.")
+  (dict "t" "You see it all live" "d" "The Monitoring Dashboard shows progress and scores by category while they respond.")
+  (dict "t" "You get your results" "d" "You learn whether you met the criteria and where your opportunities are. You get this either way.")
+  (dict "t" "You get accredited" "d" "If you met the criteria, you pay for accreditation and join the 2027 Ranking." "pago" "PAYMENT 2") -}}
+{{- range $i, $p := $pasos }}
+<li class="tilt step{{ if eq (mod $i 2) 1 }} tilt--r{{ end }}">
+<div class="paso-cab"><span class="mono k" style="font-size: 14px;">{{ printf "%02d" (add $i 1) }}</span>{{ with $p.pago }}<span class="mono paso-pago">{{ . }}</span>{{ end }}</div>
+<h3 style="margin: 8px 0 0; font-weight: 800; font-size: 23px; line-height: 1.2;">{{ $p.t }}</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.5;">{{ $p.d }}</p>
+</li>
+{{- end }}
+</ol>
+<p style="margin: 32px 0 0; font-size: 19px; font-weight: 700; line-height: 1.5; max-width: 40em;">Your team's answers decide the accreditation. Reports and accreditation are delivered once the corresponding payment is made.</p>
+</div>
+</section>
+
+<!-- WHAT YOU GET -->
+<section id="what-you-get" class="pat-iconos" style="background-color: #012233; color: #F4F0E9; padding: 112px 32px; scroll-margin-top: 72px;">
+<div style="max-width: 1320px; margin: 0 auto;">
+<h2 class="h2" style="margin-top: 0; max-width: 17em;"><span style="color: #B1D635; white-space: nowrap;">Get assessed:</span> you know where you stand. <span style="color: #B1D635; white-space: nowrap;">Get accredited:</span> everyone knows it.</h2>
+<div style="margin-top: 52px; border-radius: 26px; overflow-x: auto; background: #F4F0E9;">
+<table class="tabla-entregas">
+<caption class="bp-sr">What an assessed organization gets and what an accredited one gets</caption>
+<thead>
+<tr>
+<th scope="col" class="mono">WHAT YOU GET</th>
+<th scope="col" class="mono col">ASSESSED</th>
+<th scope="col" class="mono col col--si">ACCREDITED</th>
+</tr>
+</thead>
+<tbody>
+{{- $filas := slice
+  (dict "q" "Monitoring Dashboard during the two weeks, with your change from the previous cycle if you've taken part before" "ev" true)
+  (dict "q" "Scores for Fundamentals and all six categories" "ev" true)
+  (dict "q" "Short analysis of the five levers" "ev" true)
+  (dict "q" "Employer X-Ray: findings, one action per lever, and how you compare with your cohort and with the SG Tech Pulse market" "ev" false)
+  (dict "q" "Physical award, digital certificate and the seal for your materials" "ev" false)
+  (dict "q" "Profile in the bestplacetocreate.com directory" "ev" false)
+  (dict "q" "A place in the 2027 Ranking, with mentions in Best Place to Create and Software Guru newsletters and social media" "ev" false) -}}
+{{- range $filas }}
+<tr><th scope="row">{{ .q }}</th>
+<td>{{ if .ev }}<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#012233" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Included"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{{ else }}<span aria-hidden="true" class="no">—</span><span class="bp-sr">Not included</span>{{ end }}</td>
+<td class="si"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#012233" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Included"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></td></tr>
+{{- end }}
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- WHAT YOU DO WITH THE SEAL -->
+<section style="background: #F4F0E9; color: #012233; padding: 112px 32px;">
+<div style="max-width: 1320px; margin: 0 auto;">
+<p class="kicker" style="color: #4A5B68;">ONCE YOU'RE ACCREDITED</p>
+<h2 class="h2">What you do with <span class="hand sticker" style="font-weight: 400;">the seal</span></h2>
+<div style="margin-top: 52px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+{{- $usos := slice
+  (dict "t" "Decide with data" "p" (slice "Employer X-Ray with one action per lever" "How you compare with your cohort and with the market" "The ecosystem report"))
+  (dict "t" "Tell the world" "p" (slice "Physical award and digital certificate" "The seal on your print and digital materials" "A profile in the directory" "A place in the 2027 Ranking"))
+  (dict "t" "Hire better" "p" (slice "2 featured job openings a month in the Software Guru newsletter, SG4 Women, the Software Guru website and Get on Board" "A recruiting perk with Get on Board during the first year"))
+  (dict "t" "Be part of the conversation" "oscuro" true "p" (slice "Mentions in Best Place to Create and Software Guru newsletters and social media" "You can publish on the Best Place to Create blog" "20% off Software Guru event sponsorships" "30% off tickets to those events")) -}}
+{{- range $i, $u := $usos }}
+<div class="tilt{{ if eq (mod $i 2) 1 }} tilt--r{{ end }}" style="background: {{ if $u.oscuro }}#012233; color: #F4F0E9{{ else }}#FFFFFF{{ end }}; border-radius: 24px; padding: 28px;">
+<h3 style="margin: 0 0 16px; font-weight: 800; font-size: 24px;{{ if $u.oscuro }} color: #B1D635;{{ end }}">{{ $u.t }}</h3>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.45;">{{ range $u.p }}<li>{{ . }}</li>{{ end }}</ul>
+</div>
+{{- end }}
+</div>
+</div>
+</section>
+
+<!-- KITS AND HOW THE SEAL IS COMMUNICATED -->
+<section class="pat-lima" style="background-color: #B1D635; color: #012233; padding: 104px 32px; border-top: 3px solid #012233; border-bottom: 3px solid #012233;">
+<div style="max-width: 1320px; margin: 0 auto;">
+<h2 class="h2" style="margin-top: 0;">Two kits, so you're never flying blind</h2>
+<div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px;">
+<div class="tilt" style="background: #F4F0E9; border: 2px solid #012233; border-radius: 24px; padding: 30px;">
+<p class="kicker" style="color: #4A5B68;">ARRIVES WHEN YOU SIGN UP</p>
+<h3 style="margin: 12px 0 10px; font-weight: 800; font-size: 28px;">Rollout Kit</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.5;">Materials and a link to invite your team and explain what it's all about.</p>
+</div>
+<div class="tilt tilt--r" style="background: #F4F0E9; border: 2px solid #012233; border-radius: 24px; padding: 30px;">
+<p class="kicker" style="color: #4A5B68;">ARRIVES WHEN YOU'RE ACCREDITED</p>
+<h3 style="margin: 12px 0 10px; font-weight: 800; font-size: 28px;">Accreditation Kit</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.5;">Assets and guidelines to announce your accreditation without getting the name wrong.</p>
+</div>
+</div>
+<div style="margin-top: 18px; background: #012233; color: #F4F0E9; border-radius: 24px; padding: 28px 30px; display: flex; flex-wrap: wrap; gap: 14px 32px; align-items: baseline;">
+<p class="kicker" style="color: #B1D635; flex: 0 0 auto;">HOW THE SEAL IS COMMUNICATED</p>
+<p style="margin: 0; flex: 1 1 420px; font-size: 18px; line-height: 1.55;">Always with the official ranking name and your category. The official list is organized by category, and positions within each category are published. Seals can be used once the ranking is officially published, which is when each organization learns its position.</p>
+</div>
+</div>
+</section>
+
+<!-- DATES -->
+{{- $limite := time.AsTime "2027-02-11T00:00:00Z" -}}
+{{- $dias := int (math.Ceil (div (float (sub $limite.Unix now.Unix)) 86400.0)) -}}
+{{- if lt $dias 0 }}{{ $dias = 0 }}{{ end -}}
+<section id="dates" style="background: #012233; color: #F4F0E9; padding: 112px 32px; scroll-margin-top: 72px;">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start;">
+<div style="flex: 1 1 340px; min-width: 0;">
+<p class="kicker" style="color: #C0D6EB;">2027 CYCLE</p>
+<h2 class="h2" style="font-size: clamp(40px, 5vw, 72px);">The 2027 dates are set.</h2>
+<div style="margin-top: 32px;">
+<span class="hand" data-cuenta-regresiva="2027-02-11" style="display: block; font-size: clamp(88px, 10vw, 150px); line-height: 1; color: #B1D635;">{{ $dias }}</span>
+<span class="hand" style="display: block; margin-top: 10px; font-size: 34px;">days</span>
+</div>
+<p style="margin: 12px 0 0; font-size: 18px; line-height: 1.5; color: #C0D6EB; max-width: 22em;">until assessment responses close.</p>
+</div>
+<ol class="fechas-lista">
+{{- range $f.filas }}
+<li class="fecha{{ if .resaltar }} fecha--clave{{ end }}{{ if .listado }} fecha--listado{{ end }}{{ if .abierta }} fecha--abierta{{ end }}"><span class="mono">{{ .etiqueta | default .fecha }}</span><span>{{ .hito }}</span></li>
+{{- end }}
+</ol>
+</div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories" style="background: #F4F0E9; color: #012233; padding: 112px 32px; scroll-margin-top: 72px;">
+<div style="max-width: 1320px; margin: 0 auto;">
+<p class="kicker" style="color: #4A5B68;">WHO YOU COMPETE WITH</p>
+<h2 class="h2">You compete with organizations <span class="hl">like yours</span></h2>
+<p class="lead">There are five groups, based on what your organization does and, for consultancies, how many tech people it has. That way a startup isn't measured against a corporate.</p>
+<div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px;">
+{{- range $i, $c := $cats }}
+{{- $ultima := eq (add $i 1) (len $cats) }}
+<div class="tilt{{ if eq (mod $i 2) 1 }} tilt--r{{ end }}" style="background: {{ if $ultima }}#012233; color: #F4F0E9{{ else }}#FFFFFF{{ end }}; border-radius: 22px; padding: 26px;"><p class="mono" style="margin: 0; font-size: 12px; letter-spacing: .08em; color: {{ if $ultima }}#C0D6EB{{ else }}#4A5B68{{ end }}; text-transform: uppercase;">{{ $c.tamano }}</p><h3 style="margin: 14px 0 10px; font-weight: 800; font-size: 23px;">{{ $c.nombre }}</h3><p style="margin: 0; font-size: 16px; line-height: 1.5;">{{ $c.resumen }}</p></div>
+{{- end }}
+</div>
+<p style="margin: 32px 0 0;"><a href="/en/companies/" style="color: #012233; font-weight: 800; font-size: 17px; text-underline-offset: 4px;">See who's accredited in each one →</a></p>
+</div>
+</section>
+
+<!-- WHAT IF…? -->
+<section style="background: #C0D6EB; color: #012233; padding: 112px 32px;">
+<div style="max-width: 1320px; margin: 0 auto;">
+<h2 class="h2" style="margin-top: 0; font-size: clamp(48px, 6.4vw, 104px);">What if<span class="hand" style="font-weight: 400;">…?</span></h2>
+<div style="margin-top: 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px;">
+{{- $sies := slice
+  (dict "p" "…we don't meet the criteria?" "r" "You keep the diagnosis, which is what helps you improve. You can take the assessment again at no cost; that attempt counts toward the next cycle.")
+  (dict "p" "…we're already accredited?" "r" "The renewal assessment is free. If you meet the criteria again, you pay for accreditation and stay in the ranking.")
+  (dict "p" "…we're a small team?" "r" "You can take the assessment at any size. With fewer than 10 responses, results are shown in ranges to protect your people.") -}}
+{{- range $i, $s := $sies }}
+<div class="tilt{{ if eq (mod $i 2) 1 }} tilt--r{{ end }}" style="background: #F4F0E9; border-radius: 24px; padding: 30px;"><h3 style="margin: 0 0 12px; font-weight: 800; font-size: 24px; line-height: 1.25;">{{ $s.p }}</h3><p style="margin: 0; font-size: 17px; line-height: 1.5;">{{ $s.r }}</p></div>
+{{- end }}
+</div>
+</div>
+</section>
+
+<!-- WHO'S BEHIND IT -->
+<section style="background: #C6C0CA; color: #012233; padding: 96px 32px;">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px 72px; align-items: flex-start;">
+<h2 class="h2" style="margin-top: 0; flex: 1 1 320px; font-size: clamp(34px, 4vw, 56px);">Who's behind it</h2>
+<div style="flex: 2 1 480px; min-width: 0;">
+<p style="margin: 0; font-size: 19px; line-height: 1.6;">Software Guru, the Mexican tech media and community, has run this program for eight years. It defines the methodology and the criteria, runs the process and protects anonymity. The Employer X-Ray carries the seal of The Data Pub.</p>
+<p style="margin: 18px 0 0; font-size: 19px; line-height: 1.6;">Aggregated results (never your organization's results on their own) feed Software Guru's Tech Talent Observatory.</p>
+<a href="{{ $g.software_guru.url }}" rel="noopener" target="_blank" style="display: inline-block; margin-top: 22px; color: #012233; font-weight: 800; font-size: 17px; text-underline-offset: 4px;">Meet Software Guru (site in Spanish) →</a>
+</div>
+</div>
+</section>
+
+<!-- SHORT FAQ -->
+{{- $todas := slice -}}
+{{- range site.Data.bp2c.en.faq.grupos }}{{ $todas = $todas | append .preguntas }}{{ end -}}
+<section style="background: #F4F0E9; color: #012233; padding: 112px 32px;">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px 72px; align-items: flex-start;">
+<div style="flex: 1 1 320px; min-width: 0;">
+<h2 class="h2" style="margin-top: 0; font-size: clamp(34px, 4vw, 56px);">What people ask us before deciding</h2>
+<a href="/en/faq/" style="display: inline-block; margin-top: 24px; color: #012233; font-weight: 800; font-size: 17px; text-underline-offset: 4px;">See all the questions →</a>
+</div>
+<div style="flex: 2 1 520px; min-width: 0; border-bottom: 1.5px solid rgba(1,34,51,.18);">
+{{- range $i, $id := (slice "costo" "pago-garantiza" "no-alcanzamos" "duracion") }}
+{{- with (index (where $todas "id" $id) 0) }}
+<details class="faq" id="{{ .id }}"{{ if eq $i 0 }} open{{ end }}><summary>{{ .p }}<span class="mas" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></summary><p>{{ .r | safeHTML }}</p></details>
+{{- end }}
+{{- end }}
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+<section style="background: #C0D6EB; color: #012233; padding: 112px 32px; overflow: hidden;">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; justify-content: space-between;">
+<div style="flex: 1 1 600px; min-width: 0;">
+<h2 class="h2" style="margin-top: 0; font-size: clamp(44px, 6vw, 96px); letter-spacing: -0.04em;">2027 assessments <span class="hand sticker" style="font-weight: 400;">are open</span></h2>
+<p style="margin: 28px 0 0; font-size: 21px; line-height: 1.5; max-width: 30em;">{{ $g.cta_default.texto }}</p>
+<a href="{{ $g.cta_default.boton.url }}" class="btn" style="display: inline-block; margin-top: 34px; background: #012233; color: #B1D635; text-decoration: none; font-weight: 800; font-size: 20px; padding: 20px 32px; border-radius: 999px;">{{ $g.cta_default.boton.texto }}</a>
+</div>
+<img class="spin" src="/images/home/sello-cierre.png" alt="" aria-hidden="true" width="280" height="280" style="flex: 0 0 auto; width: clamp(150px, 20vw, 280px); height: auto;">
+</div>
+</section>

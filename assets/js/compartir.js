@@ -12,7 +12,7 @@
     boton.addEventListener('click', function () {
       navigator.clipboard.writeText(boton.dataset.copiar).then(function () {
         var antes = boton.textContent;
-        boton.textContent = 'Mensaje copiado';
+        boton.textContent = boton.dataset.copiado || 'Mensaje copiado';
         setTimeout(function () { boton.textContent = antes; }, 2400);
         evento('copiar');
       });
