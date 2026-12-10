@@ -1,0 +1,50 @@
+# Fechas del ciclo 2027 en inglés. Espejo de data/bp2c/fechas.yaml.
+# `fecha_completa` es la fecha que entiende el filtro de la página
+# Para organizaciones (la fila del ranking y la fila abierta se marcan
+# con `listado` y `abierta`, porque en inglés no se puede buscar el texto).
+titulo: "2027 dates"
+filas:
+  - fecha: "Since October 2026"
+    etiqueta: "Since Oct 2026"
+    hito: "Assessments open"
+    hito_corto: "Assessments open"
+    resaltar: false
+    corta: false
+  - fecha: "February 11"
+    fecha_corta: "Feb 11"
+    hito: "Assessment responses close"
+    hito_corto: "Responses close"
+    resaltar: false
+    corta: true
+  - fecha: "February 12–13"
+    etiqueta: "Feb 12–13"
+    hito: "Assessment audit"
+    hito_corto: ""
+    resaltar: false
+    corta: false
+  - fecha: "February 15"
+    fecha_corta: "Feb 15"
+    hito: "Last day to confirm participation as an accredited organization. Accredited organizations get an early look at the 2027 Ranking"
+    hito_corto: "Last day to confirm participation"
+    resaltar: true
+    corta: true
+  - fecha: "February 18"
+    fecha_corta: "Feb 18"
+    hito: "2027 Ranking published"
+    hito_corto: "The 2027 Ranking is out"
+    resaltar: true
+    corta: true
+    listado: true
+  - fecha: "End of March"
+    etiqueta: "End of March"
+    hito: "Accredited organizations receive their Employer X-Ray"
+    hito_corto: ""
+    resaltar: false
+    corta: false
+  - fecha: "After February 18"
+    etiqueta: "After"
+    hito: "Awards at an event for organizations and the tech community (date to be announced)"
+    hito_corto: ""
+    resaltar: false
+    corta: false
+    abierta: true

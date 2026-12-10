@@ -1,0 +1,14 @@
+{{- /* 404 del sitio en inglés. Espejo de layouts/404.html. Netlify lo sirve
+       para las rutas de /en/ que no existen (regla al final de netlify.toml). */ -}}
+{{ partial "bp2c/head.html" . }}
+<section class="bp-section bp-section--paper">
+  <div class="bp-shell" style="max-width:48em">
+    <h1 class="bp-display">This page has moved</h1>
+    <p class="bp-lead">When Best Place to Code became Best Place to Create, we moved a few pages around. You can pick up from here:</p>
+    <div class="bp-btn-row" style="margin-top:32px">
+      {{ partial "bp2c/ui/button.html" (dict "texto" "Go to the home page" "url" "/en/" "variant" "primary") }}
+      {{ partial "bp2c/ui/button.html" (dict "texto" "See accredited organizations" "url" "/en/companies/" "variant" "outline") }}
+    </div>
+  </div>
+</section>
+{{ partial "bp2c/foot.html" . }}

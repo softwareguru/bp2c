@@ -4,7 +4,7 @@
 {{- $t := .testimonio -}}
 {{- $vertical := .vertical -}}
 {{- $hay := or $t.video $t.youtube -}}
-{{- $quien := $t.empresa | default ($t.nombre | default "esta organización") -}}
+{{- $quien := $t.empresa | default ($t.nombre | default (T "video_esta_org")) -}}
 {{- $img := "" -}}
 {{- with $t.poster }}{{ $img = resources.Get . }}{{ end -}}
 <div class="bp-video{{ if $vertical }} bp-video--vertical{{ end }}"
@@ -12,7 +12,7 @@
      {{ with $t.youtube }}data-youtube="{{ . }}"{{ end }}
      {{ with $t.video }}data-src="{{ . | relURL }}"{{ end }}
      {{ with $t.subtitulos }}data-track="{{ . | relURL }}"{{ end }}
-     data-titulo="Testimonio de {{ $quien }}"{{ end }}>
+     data-titulo="{{ T "video_testimonio_de" }} {{ $quien }}"{{ end }}>
   {{- if $img }}
   {{- $w := $img.Resize "420x webp q80" }}
   {{- $w2 := $img.Resize "760x webp q74" }}
@@ -27,7 +27,7 @@
 
   {{- if $hay }}
   <button class="bp-video__play" type="button" data-video-play
-          aria-label="Reproducir el testimonio de {{ $quien }}{{ with $t.duracion }}, {{ . }}{{ end }}">
+          aria-label="{{ T "video_reproducir" }} {{ $quien }}{{ with $t.duracion }}, {{ . }}{{ end }}">
     {{ partial "bp2c/ui/icon.html" (dict "name" "play" "size" 30 "color" "#08293A") }}
   </button>
   {{- with $t.duracion }}<span class="bp-video__dur">{{ . }}</span>{{ end }}

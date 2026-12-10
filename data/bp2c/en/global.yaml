@@ -1,0 +1,94 @@
+# Elementos globales del sitio en inglés (/en/). Espejo de
+# data/bp2c/global.yaml: mismas claves, copia en inglés y enlaces a /en/.
+# Si cambias algo en español que también se ve en inglés, cámbialo aquí.
+
+cta_principal:
+  texto: "Assess your organization"
+  url: "/en/contact/?interes=evaluar"
+
+cta_default:
+  titulo: "2027 assessments are open"
+  texto: "Your team has two weeks to respond, and responses close on February 11."
+  boton:
+    texto: "Assess your organization"
+    url: "/en/contact/?interes=evaluar"
+
+cta_talento:
+  titulo: "Find your next place to create"
+  texto: "See which organizations met the criteria and which roles they have open."
+  boton:
+    texto: "See accredited organizations"
+    url: "/en/companies/"
+
+cta_blog:
+  titulo: "How is your tech team really doing?"
+  texto: "Your tech people rate it anonymously. You get the diagnosis and, if you meet the criteria, the accreditation."
+  boton:
+    texto: "See how it works"
+    url: "/en/for-organizations/#how-it-works"
+
+footer:
+  bajo_logo: "Diagnosis and accreditation for tech organizations, wherever they are."
+  legal: "Best Place to Create is a Software Guru program and the evolution of Best Place to Code."
+
+redes:
+  - nombre: "Instagram"
+    icono: "instagram"
+    url: "https://www.instagram.com/bestplacetocreate/"
+  - nombre: "Facebook"
+    icono: "facebook"
+    url: "https://www.facebook.com/bestplacetocreate"
+  - nombre: "TikTok"
+    icono: "tiktok"
+    url: "https://www.tiktok.com/@bestplacetocreate"
+
+etiquetas:
+  distincion_2027: "Accredited · Best Place to Create 2027"
+  distincion_2026: "Accredited as Best Place to Create 2026"
+  sello_2026: "Best Place to Code 2026"
+  puntajes_historicos: "2026 assessment · Best Place to Create methodology"
+
+tech_pulse:
+  # Corte vigente para contenido nuevo: 19 de noviembre de 2026.
+  plantilla: "Preliminary data · Source: SG Tech Pulse 2026, Mexico data as of November 19, 2026 (n = %s). Self-selected sample."
+  n_codigo: "207 people who write code"
+  url: "https://techpulse.sg.com.mx/?utm_source=bp2c-sitio-en&utm_medium=referral&utm_campaign=techpulse-aon"
+
+software_guru:
+  url: "https://sg.com.mx/?utm_source=bp2c-sitio-en&utm_medium=referral"
+
+# Migas de pan: el grupo al que pertenece cada página.
+menu:
+  - nombre: "The program"
+    grupo: true
+    enlaces:
+      - nombre: "For organizations"
+        url: "/en/for-organizations/"
+  - nombre: "Accredited"
+    url: "/en/companies/"
+  - nombre: "For tech talent"
+    url: "/en/for-talent/"
+  - nombre: "Resources"
+    grupo: true
+    enlaces:
+      - nombre: "FAQ"
+        url: "/en/faq/"
+      - nombre: "Past rankings"
+        url: "/en/rankings/"
+
+franja:
+  texto: "2027 assessments open"
+  detalle: "Responses close on February 11"
+  enlace:
+    texto: "See dates"
+    url: "/en/for-organizations/#dates"
+
+cifras:
+  - cifra: "25"
+    texto: "accredited organizations today"
+  - cifra: "34"
+    texto: "organizations assessed"
+  - cifra: "52"
+    texto: "cities"
+  - cifra: "8"
+    texto: "years doing this"

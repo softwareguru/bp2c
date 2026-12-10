@@ -1,0 +1,43 @@
+{{- /* Encabezado del sitio en inglés. Espejo de bp2c/cabecera.html: mismo
+       marcado, copia en inglés y enlaces a /en/. Si cambias el diseño de la
+       cabecera en español, replica el cambio aquí. */ -}}
+{{- $g := site.Data.bp2c.en.global -}}
+{{- $inicio := .IsHome -}}
+{{- $ancho := cond $inicio "1320px" "1200px" -}}
+{{- /* ES lleva a esta misma página en español si existe; si no, a la portada. */ -}}
+{{- $esUrl := "/" -}}
+{{- range .Translations }}{{ if eq .Language.Lang "es" }}{{ $esUrl = .RelPermalink }}{{ end }}{{ end }}
+<div class="bp-barra-sup" style="background: #B1D635; color: #012233; padding: 10px 24px; font-size: 14px; font-weight: 700; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; align-items: center;">
+<span class="mono" style="font-size: 12px; letter-spacing: .08em;">● {{ upper $g.franja.texto }}</span>
+<span>{{ $g.franja.detalle }}</span>
+<a href="{{ if $inicio }}#dates{{ else }}{{ $g.franja.enlace.url }}{{ end }}" style="color: #012233; text-decoration: underline; text-underline-offset: 3px;">{{ $g.franja.enlace.texto }}</a>
+</div>
+<header class="bp-cab" style="background: #012233; margin: 0; padding: 22px calc(max(0px, (100% - {{ $ancho }}) / 2) + 32px); display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;">
+<a href="/en/" aria-label="Best Place to Create, home" style="display: flex;"{{ if $inicio }} aria-current="page"{{ end }}><img src="/images/home/logo-best-place-to-create.png" alt="Best Place to Create" width="196" height="46" style="height: 46px; width: auto; display: block;"></a>
+<nav class="nav-links" aria-label="Main">
+<a href="/en/for-organizations/" style="color: #F4F0E9; text-decoration: none; font-weight: 600; font-size: 16px;"{{ if eq .RelPermalink "/en/for-organizations/" }} aria-current="page"{{ end }}>For organizations</a>
+<a href="/en/for-talent/" style="color: #F4F0E9; text-decoration: none; font-weight: 600; font-size: 16px;"{{ if eq .RelPermalink "/en/for-talent/" }} aria-current="page"{{ end }}>For tech talent</a>
+<a href="/en/companies/" style="color: #F4F0E9; text-decoration: none; font-weight: 600; font-size: 16px;"{{ if eq .RelPermalink "/en/companies/" }} aria-current="page"{{ end }}>Accredited</a>
+<a href="/en/rankings/" style="color: #F4F0E9; text-decoration: none; font-weight: 600; font-size: 16px;"{{ if eq .RelPermalink "/en/rankings/" }} aria-current="page"{{ end }}>Rankings</a>
+<a href="/en/faq/" style="color: #F4F0E9; text-decoration: none; font-weight: 600; font-size: 16px;"{{ if eq .RelPermalink "/en/faq/" }} aria-current="page"{{ end }}>FAQ</a>
+</nav>
+<span style="display: flex; align-items: center; gap: 16px;">
+<span style="display: flex; gap: 8px; font-size: 14px; font-weight: 700;">
+<a href="{{ $esUrl }}" hreflang="es" lang="es" aria-label="Español" style="color: #F4F0E9; text-decoration: none;">ES</a>
+<span aria-current="true" style="color: #B1D635;">EN</span>
+</span>
+<details class="menu-movil">
+<summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F4F0E9" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary>
+<nav class="menu-panel" aria-label="Menu">
+<a href="/en/for-organizations/"{{ if eq .RelPermalink "/en/for-organizations/" }} aria-current="page"{{ end }}>For organizations</a>
+<a href="/en/for-talent/"{{ if eq .RelPermalink "/en/for-talent/" }} aria-current="page"{{ end }}>For tech talent</a>
+<a href="/en/companies/"{{ if eq .RelPermalink "/en/companies/" }} aria-current="page"{{ end }}>Accredited</a>
+<a href="/en/rankings/"{{ if eq .RelPermalink "/en/rankings/" }} aria-current="page"{{ end }}>Past rankings</a>
+<a href="/en/faq/"{{ if eq .RelPermalink "/en/faq/" }} aria-current="page"{{ end }}>FAQ</a>
+<a href="/en/contact/"{{ if eq .RelPermalink "/en/contact/" }} aria-current="page"{{ end }}>Contact</a>
+<a href="{{ $esUrl }}" hreflang="es" lang="es">Español</a>
+</nav>
+</details>
+<a href="{{ $g.cta_principal.url }}" class="btn cta-top" style="background: #B1D635; color: #012233; text-decoration: none; font-weight: 800; font-size: 16px; padding: 14px 22px; border-radius: 999px; white-space: nowrap;"><span class="cta-long">{{ $g.cta_principal.texto }}</span><span class="cta-short">Get assessed</span></a>
+</span>
+</header>

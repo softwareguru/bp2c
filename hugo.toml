@@ -186,6 +186,11 @@ enableEmoji = true
     languageName = 'English'
     weight = 2
 
+    # Descripción por defecto del sitio en inglés (la de español está arriba,
+    # en [params]). Las páginas en inglés declaran la suya en su frontmatter.
+    [languages.en.params]
+      description = "Best Place to Create assesses and accredits tech organizations based on what their own tech people say, anonymously. A Software Guru program."
+
     [languages.en.menus]
       [[languages.en.menus.main]]
         name = "About Us"

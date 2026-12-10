@@ -1,0 +1,21 @@
+{{- /* Pie del sitio en inglés. Espejo de bp2c/pie.html. Las páginas que solo
+       existen en español (blog, eventos, SG Tech Pulse, aviso de privacidad)
+       se enlazan en español y lo dicen. */ -}}
+{{- $g := site.Data.bp2c.en.global -}}
+<!-- FOOTER -->
+<footer style="background: #00131F; color: #F4F0E9; padding: 72px 32px 40px;">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between;">
+<div style="flex: 1 1 300px; max-width: 380px;">
+<img src="/images/home/logo-best-place-to-create.png" alt="Best Place to Create" style="height: 50px; width: auto;">
+<p style="margin: 18px 0 0; font-size: 16px; line-height: 1.55; color: #C0D6EB;">{{ $g.footer.bajo_logo }}</p>
+<p class="hand" style="margin: 14px 0 0; font-size: 22px; color: #B1D635;">made by people</p>
+{{ partial "bp2c/redes.html" (dict "color" "#F4F0E9" "tamano" 22 "margen" "22px 0 0") }}
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 56px;">
+<div style="display: flex; flex-direction: column; gap: 10px;"><p class="mono" style="margin: 0 0 6px; font-size: 12px; letter-spacing: .1em; color: #C0D6EB;">BEST PLACE TO CREATE</p><a href="/en/for-organizations/" style="color: #F4F0E9; text-decoration: none;">For organizations</a><a href="/en/for-talent/" style="color: #F4F0E9; text-decoration: none;">For tech talent</a><a href="/en/companies/" style="color: #F4F0E9; text-decoration: none;">Accredited</a><a href="/en/faq/" style="color: #F4F0E9; text-decoration: none;">FAQ</a><a href="/en/contact/" style="color: #F4F0E9; text-decoration: none;">Contact</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px;"><p class="mono" style="margin: 0 0 6px; font-size: 12px; letter-spacing: .1em; color: #C0D6EB;">RESOURCES</p><a href="/en/rankings/" style="color: #F4F0E9; text-decoration: none;">Past rankings</a><a href="/blog/" hreflang="es" style="color: #F4F0E9; text-decoration: none;">Blog (in Spanish)</a><a href="/tech-pulse/" hreflang="es" style="color: #F4F0E9; text-decoration: none;">SG Tech Pulse 2026 findings (in Spanish)</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px;"><p class="mono" style="margin: 0 0 6px; font-size: 12px; letter-spacing: .1em; color: #C0D6EB;">SOFTWARE GURU</p><a href="{{ $g.software_guru.url }}" style="color: #F4F0E9; text-decoration: none;">sg.com.mx</a><a href="/privacidad/" hreflang="es" style="color: #F4F0E9; text-decoration: none;">Privacy notice (in Spanish)</a><a href="/" hreflang="es" lang="es" style="color: #F4F0E9; text-decoration: none;">Versión en español</a></div>
+</div>
+</div>
+<p style="max-width: 1320px; margin: 56px auto 0; font-size: 13px; color: #C0D6EB;">© {{ now.Year }} Software Guru. {{ $g.footer.legal }}</p>
+</footer>

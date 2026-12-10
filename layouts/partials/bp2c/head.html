@@ -1,4 +1,5 @@
-{{- $g := site.Data.bp2c.global -}}
+{{- $g := (partial "bp2c/datos.html" .).global -}}
+{{- $en := eq site.Language.Lang "en" -}}
 {{- $css := resources.Get "css/bp2c.css" | minify | fingerprint -}}
 <!doctype html>
 <html lang="{{ .Language.LanguageCode | default "es-MX" }}">
@@ -21,7 +22,8 @@
 {{- range .AllTranslations }}
 <link rel="alternate" hreflang="{{ .Language.LanguageCode }}" href="{{ .Permalink }}">
 {{- end }}
-<link rel="alternate" hreflang="x-default" href="{{ .Site.Home.Permalink }}">
+{{- /* x-default apunta siempre a la portada en español, también desde inglés. */}}
+<link rel="alternate" hreflang="x-default" href="{{ (index site.Sites 0).Home.Permalink }}">
 
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
 <meta property="og:title" content="{{ with .Params.seo_title }}{{ . }}{{ else }}{{ .Title | default site.Title }}{{ end }}">
@@ -50,18 +52,19 @@
 </head>
 <body>
 {{ partial "bp2c/linkedin-insight.html" . }}
-<a class="bp-skip" href="#contenido">Saltar al contenido</a>
+<a class="bp-skip" href="#contenido">{{ T "bp_saltar" }}</a>
 
-{{ partial "bp2c/cabecera.html" . }}
+{{- /* En inglés, la cabecera vive en bp2c/en/cabecera.html. */}}
+{{ partial (cond $en "bp2c/en/cabecera.html" "bp2c/cabecera.html") . }}
 
 {{- if not .IsHome }}
 {{- /* El grupo de navegación al que pertenece la página, para que las migas
        reflejen la estructura y no solo "Inicio / título". */ -}}
 {{- $grupo := "" -}}
 {{- range $g.menu }}{{ $n := .nombre }}{{ range .enlaces }}{{ if eq $.RelPermalink .url }}{{ $grupo = $n }}{{ end }}{{ end }}{{ end -}}
-<nav class="bp-breadcrumb bp-shell" aria-label="Migas de pan">
+<nav class="bp-breadcrumb bp-shell" aria-label="{{ T "bp_migas" }}">
   <ol>
-    <li><a href="/">Inicio</a> <span aria-hidden="true">/</span></li>
+    <li><a href="{{ site.Home.RelPermalink }}">{{ T "bp_inicio" }}</a> <span aria-hidden="true">/</span></li>
     {{- with $grupo }}
     <li>{{ . }} <span aria-hidden="true">/</span></li>
     {{- end }}

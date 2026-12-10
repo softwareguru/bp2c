@@ -135,6 +135,7 @@ async function enviarAPipedrive(d) {
   const nota = [
     `Formulario de ${d.origen || "/contacto/"}`,
     `Interés: ${d.interes}`,
+    d.idioma === "en" && "Idioma: inglés (llenó el formulario del sitio en inglés; contéstale en inglés)",
     d.puesto && `Puesto: ${d.puesto}`,
     d.tamano && `Tamaño del equipo de tecnología: ${d.tamano}`,
     d.comentarios && `\nComentarios:\n${d.comentarios}`,

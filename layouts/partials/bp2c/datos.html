@@ -1,0 +1,8 @@
+{{- /* Devuelve los datos de data/bp2c/ en el idioma que se está construyendo:
+       en el sitio en inglés, los de data/bp2c/en/ (mismas claves, copia en
+       inglés); en español, los de siempre. Uso:
+         {{ $d := partial "bp2c/datos.html" . }}  →  $d.global, $d.faq…
+       Usa site.Language y no el contexto, así sirve desde cualquier partial. */ -}}
+{{- $d := site.Data.bp2c -}}
+{{- if eq site.Language.Lang "en" }}{{ $d = site.Data.bp2c.en }}{{ end -}}
+{{- return $d -}}

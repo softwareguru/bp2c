@@ -18,10 +18,10 @@
     )
     (dict
       "@type" "Service"
-      "name" "Diagnóstico y acreditación Best Place to Create"
-      "serviceType" "Diagnóstico del entorno de trabajo y acreditación de organizaciones tech"
+      "name" (T "schema_servicio")
+      "serviceType" (T "schema_tipo")
       "provider" (dict "@id" (printf "%s#organizacion" site.BaseURL))
-      "description" "Tus personas de tecnología evalúan su entorno de trabajo de forma anónima en seis categorías. Si la organización cumple el criterio en Fundamentos, puede acreditarse."
+      "description" (T "schema_descripcion")
     )
   ) | jsonify (dict "indent" "  ") | safeJS
 }}
@@ -38,7 +38,7 @@
 {{- end -}}
 {{- if $ids -}}
   {{- $qs := slice -}}
-  {{- range site.Data.bp2c.faq.grupos -}}
+  {{- range (partial "bp2c/datos.html" .).faq.grupos -}}
     {{- range .preguntas -}}
       {{- if or (in $ids .id) (in $ids "__todas__") -}}
         {{- $qs = $qs | append (dict
@@ -61,7 +61,7 @@
   "@context" "https://schema.org"
   "@type" "BreadcrumbList"
   "itemListElement" (slice
-    (dict "@type" "ListItem" "position" 1 "name" "Inicio" "item" site.Home.Permalink)
+    (dict "@type" "ListItem" "position" 1 "name" (T "bp_inicio") "item" site.Home.Permalink)
     (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink)
   ) | jsonify (dict "indent" "  ") | safeJS
 }}
@@ -72,7 +72,7 @@
        pasaron el criterio. Es el dato que más preguntan los buscadores y los
        motores generativos ("¿qué empresas están acreditadas?"), y sale de las
        mismas fichas que pinta la página, así que no se desincroniza. */ -}}
-{{- if eq .RelPermalink "/companies/" -}}
+{{- if in (slice "/companies/" "/en/companies/") .RelPermalink -}}
 {{- $acreditadas := where (where site.RegularPages "Section" "companies") "Params.sello" true -}}
 {{- $items := slice -}}
 {{- range $i, $e := $acreditadas -}}
@@ -84,8 +84,8 @@
 {{ dict
   "@context" "https://schema.org"
   "@type" "ItemList"
-  "name" (printf "Organizaciones acreditadas · %s" site.Title)
-  "description" "Organizaciones cuyas personas de tecnología calificaron su entorno de trabajo en anónimo y alcanzaron el criterio de acreditación."
+  "name" (printf "%s · %s" (cond (eq site.Language.Lang "en") "Accredited organizations" "Organizaciones acreditadas") site.Title)
+  "description" (T "schema_directorio")
   "numberOfItems" (len $items)
   "itemListOrder" "https://schema.org/ItemListUnordered"
   "itemListElement" $items

@@ -16,11 +16,9 @@
 <link rel="icon" type="image/png" href="{{ "favicon.png" | relURL }}">
 <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
 <link rel="canonical" href="{{ .Permalink }}">
-{{- /* Mientras /en/ redirija a esta portada, no se anuncia como alternativa:
-       apuntar un hreflang a una redirección es una señal contradictoria. */ -}}
-{{- range .AllTranslations }}{{ if ne .Language.Lang "en" }}
+{{- range .AllTranslations }}
 <link rel="alternate" hreflang="{{ .Language.LanguageCode }}" href="{{ .Permalink }}">
-{{- end }}{{ end }}
+{{- end }}
 <link rel="alternate" hreflang="x-default" href="{{ .Site.Home.Permalink }}">
 
 <meta property="og:type" content="website">
