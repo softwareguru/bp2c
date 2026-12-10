@@ -37,7 +37,7 @@ blocks:
   - type: dato
     cifra: "50 %"
     frase: "de quienes crean código en México dice que su trabajo consiste, sobre todo, en instruir a agentes de IA y revisar lo que producen."
-    fuente_n: "189 personas que crean código"
+    fuente_n: "207 personas que crean código"
 
   - type: dos_columnas
     h2: "Qué sigue igual y qué cambia"

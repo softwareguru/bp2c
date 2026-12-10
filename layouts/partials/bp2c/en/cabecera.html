@@ -23,7 +23,7 @@
 </nav>
 <span style="display: flex; align-items: center; gap: 16px;">
 <span style="display: flex; gap: 8px; font-size: 14px; font-weight: 700;">
-<a href="{{ $esUrl }}" hreflang="es" lang="es" aria-label="Español" style="color: #F4F0E9; text-decoration: none;">ES</a>
+<a href="{{ $esUrl }}" hreflang="es" lang="es" data-idioma="es" aria-label="Español" style="color: #F4F0E9; text-decoration: none;">ES</a>
 <span aria-current="true" style="color: #B1D635;">EN</span>
 </span>
 <details class="menu-movil">
@@ -35,7 +35,7 @@
 <a href="/en/rankings/"{{ if eq .RelPermalink "/en/rankings/" }} aria-current="page"{{ end }}>Past rankings</a>
 <a href="/en/faq/"{{ if eq .RelPermalink "/en/faq/" }} aria-current="page"{{ end }}>FAQ</a>
 <a href="/en/contact/"{{ if eq .RelPermalink "/en/contact/" }} aria-current="page"{{ end }}>Contact</a>
-<a href="{{ $esUrl }}" hreflang="es" lang="es">Español</a>
+<a href="{{ $esUrl }}" hreflang="es" lang="es" data-idioma="es">Español</a>
 </nav>
 </details>
 <a href="{{ $g.cta_principal.url }}" class="btn cta-top" style="background: #B1D635; color: #012233; text-decoration: none; font-weight: 800; font-size: 16px; padding: 14px 22px; border-radius: 999px; white-space: nowrap;"><span class="cta-long">{{ $g.cta_principal.texto }}</span><span class="cta-short">Get assessed</span></a>

@@ -1,4 +1,8 @@
-{{- /* Sección «changelog» de la portada 2027. Portada del diseño aprobado. */ -}}
+{{- /* Sección «changelog» de la portada 2027. Portada del diseño aprobado.
+       La línea de fuente del dato sale de data/bp2c/global.yaml: estaba
+       escrita a mano aquí, era la única copia fuera de los datos y se
+       quedaba vieja cada vez que cambiaba el corte de SG Tech Pulse. */ -}}
+{{- $g := (partial "bp2c/datos.html" .).global -}}
 <section style="background: #F4F0E9; padding: 104px 32px; position: relative;">
 <div style="max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px; align-items: center;">
 <div style="flex: 999 1 520px; min-width: 0;">
@@ -17,7 +21,7 @@
 <div style="background: #012233; color: #F4F0E9; border-radius: 28px; padding: 34px 32px; position: relative; z-index: 2; transform: rotate(2deg);">
 <p class="hand" style="margin: 0; font-weight: 400; font-size: clamp(88px, 10vw, 148px); line-height: 1; letter-spacing: .01em; color: #B1D635; white-space: nowrap;">50&#8239;%</p>
 <p style="margin: 18px 0 0; font-size: 21px; line-height: 1.45; font-weight: 600;">de quienes crean código en México dicen que hoy, sobre todo, instruyen a agentes de IA y revisan lo que entregan.</p>
-<p style="margin: 18px 0 0; font-size: 12.5px; line-height: 1.5; color: #C0D6EB;">Dato preliminar · Fuente: SG Tech Pulse 2026, corte de México al 12 de octubre de 2026 (n = 189 personas que crean código). Muestra autoseleccionada.</p>
+<p style="margin: 18px 0 0; font-size: 12.5px; line-height: 1.5; color: #C0D6EB;">{{ printf $g.tech_pulse.plantilla $g.tech_pulse.n_codigo }}</p>
 </div>
 <div style="position: relative; margin: -30px 0 0 40px; border-radius: 24px; overflow: hidden; transform: rotate(-3deg);">
 <img src="/images/home/cambio-prototipo.jpg" alt="Una mujer arma un prototipo de hardware sobre su escritorio" style="display: block; width: 100%; height: 300px; object-fit: cover;">

@@ -40,6 +40,12 @@
 <link rel="stylesheet" href="{{ $menu.RelPermalink }}" integrity="{{ $menu.Data.Integrity }}">
 <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
 
+{{- /* Decide el idioma antes de pintar: en línea, para que la redirección
+       de la portada no se vea como un parpadeo, y para que el clic en el
+       selector ES/EN quede recordado en todas las páginas. */ -}}
+{{- $idioma := resources.Get "js/idioma.js" | minify }}
+<script>{{ $idioma.Content | safeJS }}</script>
+
 {{ partial "bp2c/schema.html" . }}
 {{- with site.Params.googleTag }}
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ . }}"></script>

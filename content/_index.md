@@ -31,7 +31,7 @@ blocks:
     cifra: "50 %"
     frase: "de quienes crean código en México dice que su trabajo consiste, sobre todo, en instruir a agentes de IA y revisar lo que producen."
     remate: "Si el trabajo técnico ya no es solo escribir código, lo que hace bueno a un lugar para trabajar tampoco es lo de antes."
-    fuente_n: "189 personas que crean código"
+    fuente_n: "207 personas que crean código"
 
   - type: frases
     frases:

@@ -59,8 +59,8 @@ etiquetas:
 
 # Fuente de datos de SG Tech Pulse. El valor de n cambia por corte.
 tech_pulse:
-  plantilla: "Dato preliminar · Fuente: SG Tech Pulse 2026, corte de México al 12 de octubre de 2026 (n = %s). Muestra autoseleccionada."
-  n_codigo: "189 personas que crean código"
+  plantilla: "Dato preliminar · Fuente: SG Tech Pulse 2026, corte de México al 19 de noviembre de 2026 (n = %s). Muestra autoseleccionada."
+  n_codigo: "207 personas que crean código"
   url: "https://techpulse.sg.com.mx/?utm_source=bp2c-sitio&utm_medium=referral&utm_campaign=techpulse-aon"
 
 software_guru:
