@@ -6,7 +6,7 @@ aliases:
  - /en/company/gobierno-de-guanajuato
 
 images: 
- - "images/companies/gobierno-de-guanajuato.png"
+ - "images/companies/logo-gobierno-de-guanajuato.png"
 categories: ["Empresas"]
 tipo-empresa: corp
 cities: 
